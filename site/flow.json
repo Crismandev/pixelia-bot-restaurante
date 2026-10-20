@@ -1,0 +1,296 @@
+{
+ "business": {
+  "name": "Tambo Alcanfor",
+  "tagline": "Cocina peruana de casa",
+  "agent": "Lucía, del equipo de Tambo Alcanfor",
+  "delivery": 6,
+  "currency": "S/"
+ },
+ "menu": [
+  {
+   "cat": "Entradas",
+   "items": [
+    {
+     "id": "causa",
+     "name": "Causa limeña de pollo",
+     "desc": "Papa amarilla, ají amarillo, palta y huevo",
+     "price": 24,
+     "img": "img/causa.webp"
+    },
+    {
+     "id": "anticuchos",
+     "name": "Anticuchos de corazón",
+     "desc": "Tres palitos con papa dorada y choclo",
+     "price": 29,
+     "img": "img/anticuchos.webp"
+    }
+   ]
+  },
+  {
+   "cat": "Fondos",
+   "items": [
+    {
+     "id": "ceviche",
+     "name": "Ceviche clásico",
+     "desc": "Pescado del día, leche de tigre, camote y cancha",
+     "price": 38,
+     "img": "img/ceviche.webp"
+    },
+    {
+     "id": "lomo",
+     "name": "Lomo saltado",
+     "desc": "Lomo fino al wok, papas fritas y arroz",
+     "price": 42,
+     "img": "img/lomo.webp"
+    },
+    {
+     "id": "aji",
+     "name": "Ají de gallina",
+     "desc": "Crema de ají amarillo, arroz y aceituna",
+     "price": 32,
+     "img": "img/aji.webp"
+    },
+    {
+     "id": "arroz",
+     "name": "Arroz con mariscos",
+     "desc": "Arroz meloso, langostinos, calamar y conchas",
+     "price": 44,
+     "img": "img/arroz.webp"
+    }
+   ]
+  },
+  {
+   "cat": "Bebidas y postres",
+   "items": [
+    {
+     "id": "chicha",
+     "name": "Chicha morada (1 L)",
+     "desc": "Maíz morado, piña y canela, hecha en casa",
+     "price": 14,
+     "img": "img/chicha.webp"
+    },
+    {
+     "id": "suspiro",
+     "name": "Suspiro a la limeña",
+     "desc": "Manjar blanco y merengue al oporto",
+     "price": 16,
+     "img": "img/suspiro.webp"
+    }
+   ]
+  }
+ ],
+ "hours": [
+  [
+   "Lunes",
+   "Cerrado"
+  ],
+  [
+   "Martes a jueves",
+   "12:30 a 16:30 y 19:00 a 22:30"
+  ],
+  [
+   "Viernes y sábado",
+   "12:30 a 16:30 y 19:00 a 23:30"
+  ],
+  [
+   "Domingo",
+   "12:00 a 17:00"
+  ]
+ ],
+ "address": "Calle Los Alcanfores 418 (dirección ficticia de demo)",
+ "slots": [
+  "12:30",
+  "13:30",
+  "14:30",
+  "19:00",
+  "20:00",
+  "21:00"
+ ],
+ "payments": [
+  "Yape",
+  "Plin",
+  "Tarjeta al recibir",
+  "Efectivo"
+ ],
+ "states": {
+  "start": {
+   "say": [
+    "Hola, bienvenido a Tambo Alcanfor. Soy el asistente virtual y te atiendo al toque.",
+    "¿En qué te ayudo hoy?"
+   ],
+   "buttons": [
+    [
+     "Ver la carta",
+     "menu"
+    ],
+    [
+     "Hacer un pedido",
+     "order"
+    ],
+    [
+     "Reservar mesa",
+     "reserve"
+    ]
+   ],
+   "list": {
+    "label": "Más opciones",
+    "title": "Más opciones",
+    "rows": [
+     [
+      "Horario y dirección",
+      "hours",
+      "Atención y ubicación"
+     ],
+     [
+      "Hablar con una persona",
+      "human",
+      "Te atiende alguien del equipo"
+     ],
+     [
+      "Volver al inicio",
+      "start",
+      "Menú principal"
+     ]
+    ]
+   }
+  },
+  "menu": {
+   "say": [
+    "Esta es nuestra carta. Elige una categoría para ver fotos y precios."
+   ],
+   "list": {
+    "label": "Ver categorías",
+    "title": "Carta",
+    "rows": [
+     [
+      "Entradas",
+      "cat:0",
+      "Desde S/ 24"
+     ],
+     [
+      "Fondos",
+      "cat:1",
+      "Desde S/ 32"
+     ],
+     [
+      "Bebidas y postres",
+      "cat:2",
+      "Desde S/ 14"
+     ]
+    ]
+   }
+  },
+  "order": {
+   "say": [
+    "Perfecto, armemos tu pedido. Toca Agregar en los platos que quieras y luego Ver carrito."
+   ],
+   "action": "catalog_all"
+  },
+  "afterAdd": {
+   "buttons": [
+    [
+     "Ver carrito",
+     "cart"
+    ],
+    [
+     "Seguir viendo",
+     "menu"
+    ]
+   ]
+  },
+  "reserve": {
+   "say": [
+    "Con gusto te reservo una mesa. ¿Para qué día?"
+   ],
+   "action": "ask_date"
+  },
+  "hours": {
+   "action": "show_hours",
+   "buttons": [
+    [
+     "Reservar mesa",
+     "reserve"
+    ],
+    [
+     "Hacer un pedido",
+     "order"
+    ],
+    [
+     "Volver al inicio",
+     "start"
+    ]
+   ]
+  },
+  "human": {
+   "say": [
+    "Te comunico con una persona del equipo. Suele responder en menos de 2 minutos."
+   ],
+   "action": "handoff"
+  },
+  "fallback": {
+   "say": [
+    "Disculpa, no te entendí bien. Puedes elegir una opción:"
+   ],
+   "buttons": [
+    [
+     "Ver la carta",
+     "menu"
+    ],
+    [
+     "Hacer un pedido",
+     "order"
+    ],
+    [
+     "Reservar mesa",
+     "reserve"
+    ]
+   ],
+   "list": {
+    "label": "Más opciones",
+    "title": "Más opciones",
+    "rows": [
+     [
+      "Horario y dirección",
+      "hours",
+      ""
+     ],
+     [
+      "Hablar con una persona",
+      "human",
+      ""
+     ]
+    ]
+   }
+  }
+ },
+ "keywords": [
+  [
+   "reserva|reservar|mesa",
+   "reserve"
+  ],
+  [
+   "carta|menu|menú|platos|precio",
+   "menu"
+  ],
+  [
+   "pedido|pedir|delivery|ordenar",
+   "order"
+  ],
+  [
+   "horario|hora|abren|direcci|ubicaci|donde|dónde",
+   "hours"
+  ],
+  [
+   "humano|persona|asesor|ayuda|hablar",
+   "human"
+  ],
+  [
+   "carrito|total|cuenta",
+   "cart"
+  ],
+  [
+   "hola|buenas|buenos|inicio|menu principal",
+   "start"
+  ]
+ ]
+}
